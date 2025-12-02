@@ -1,0 +1,226 @@
+/* 1. Reset Básico para Consistência */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Garante que padding e border não aumentem a largura total do elemento */
+}
+
+/* 2. Estilos da Fonte e Fundo */
+body {
+    font-family: 'Roboto', sans-serif; /* Substitua se usar outra fonte */
+    line-height: 1.6;
+    color: #333; /* Cinza escuro para o texto */
+    background-color: #f8f8f4; /* Fundo suave, como areia clara */
+}
+
+/* Estilos de Link Padrão */
+a {
+    color: #8b4513; /* Marrom aconchegante */
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: #d2b48c; /* Marrom mais claro no hover */
+}
+
+/* Estilos de Títulos */
+h1, h2, h3 {
+    color: #5a3e2a; /* Marrom escuro */
+    margin-bottom: 0.5em;
+}
+
+/* Utilitário para centralizar conteúdo */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px; /* Espaçamento interno nas laterais para telas pequenas */
+}
+
+/* 3. Header e Navegação */
+header {
+    background-color: #5a3e2a; /* Cor principal, marrom da terra */
+    color: white;
+    padding: 15px 0;
+    border-bottom: 3px solid #8b4513;
+}
+
+/* Estilo para a Imagem do Logo (site-logo) */
+.site-logo {
+    max-height: 90px; /* Altere este valor para aumentar ou diminuir a altura do logo */
+    width: auto;     /* Garante que a largura se ajuste (mantendo a proporção) */
+    display: block;  /* Ajuda no alinhamento */
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex; /* Flexbox para alinhar os itens horizontalmente */
+    justify-content: flex-end; /* Alinha à direita */
+    gap: 20px;
+}
+
+.main-nav a {
+    color: white;
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.main-nav a:hover {
+    background-color: #8b4513;
+}
+
+/* 4. Seção Hero (Banner Principal) */
+.hero {
+    background-color: #d2b48c; /* Cor de madeira/areia clara */
+    padding: 60px 20px;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap; /* Permite que os elementos quebrem a linha em telas pequenas */
+}
+
+.hero-content {
+    flex: 1; /* Ocupa o espaço disponível */
+    min-width: 300px; /* Garante um tamanho mínimo */
+}
+
+.hero-image {
+    flex: 1;
+    min-width: 250px;
+    text-align: center;
+    /* Adicionar um estilo para o placeholder de imagem */
+    height: 250px;
+    background-color: #f4f0e6;
+    border-radius: 10px;
+    /*  */
+}
+
+.cta-button {
+    display: inline-block;
+    background-color: #8b4513;
+    color: white;
+    padding: 12px 25px;
+    margin-top: 20px;
+    border-radius: 5px;
+    font-size: 1.1em;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.cta-button:hover {
+    background-color: #5a3e2a;
+}
+
+/* 5. Seção de Produtos */
+.products {
+    padding: 40px 15px;
+    text-align: center;
+}
+
+.products h3 {
+    margin-bottom: 30px;
+    font-size: 2em;
+}
+
+/* Grid para exibir produtos em colunas */
+.products {
+    display: grid;
+    /* Cria colunas responsivas: no mínimo 250px de largura, preenche o espaço */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    padding: 20px 15px;
+}
+
+.product-item {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.product-item:hover {
+    transform: translateY(-5px); /* Efeito sutil ao passar o mouse */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.product-item img {
+    width: 100%;
+    max-height: 200px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
+.price {
+    display: block;
+    font-size: 1.3em;
+    color: #8b4513;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.add-to-cart {
+    background-color: #5a3e2a;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+.add-to-cart:hover {
+    background-color: #3c271a;
+}
+
+/* 6. Media Queries para Responsividade */
+
+/* Para telas pequenas (smartphones) */
+@media (max-width: 600px) {
+
+    /* Simplifica o Hero */
+    .hero {
+        padding: 40px 10px;
+        text-align: center;
+    }
+
+    /* Altera a navegação para empilhar em telas muito pequenas */
+    .main-nav ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+    .logo {
+        text-align: center;
+    }
+
+    header {
+        text-align: center;
+    }
+}
+
+/* 7. Seções Sobre e Rodapé */
+.about {
+    background-color: #f0f0e0;
+    padding: 50px 15px;
+    text-align: center;
+}
+
+footer {
+    background-color: #333;
+    color: white;
+    padding: 20px 0;
+    text-align: center;
+}
+
+footer a {
+    color: #f8f8f4;
+}
+
+.social-media a {
+    margin: 0 10px;
+}
